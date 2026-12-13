@@ -1,0 +1,12 @@
+project: savantenvs/LunaTranslator
+target: markdown2html
+image: $MAYHEM_DOCKER_IMAGE
+duration: $MAYHEM_DURATION
+advanced_triage: false
+testsuite:
+  - https://$MAYHEM_DOMAIN/$MAYHEM_PROJECT/$MAYHEM_TARGET/testsuite.tar
+  - file://mayhem/markdown2html/testsuite
+cmds:
+  - cmd: /mayhem/mayhem/build-fuzz/markdown2html
+    libfuzzer: true
+    timeout: 5

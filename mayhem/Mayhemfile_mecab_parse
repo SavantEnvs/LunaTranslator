@@ -1,0 +1,12 @@
+project: savantenvs/LunaTranslator
+target: mecab_parse
+image: $MAYHEM_DOCKER_IMAGE
+duration: $MAYHEM_DURATION
+advanced_triage: false
+testsuite:
+  - https://$MAYHEM_DOMAIN/$MAYHEM_PROJECT/$MAYHEM_TARGET/testsuite.tar
+  - file://mayhem/mecab_parse/testsuite
+cmds:
+  - cmd: /mayhem/mayhem/build-fuzz/mecab_parse
+    libfuzzer: true
+    timeout: 5

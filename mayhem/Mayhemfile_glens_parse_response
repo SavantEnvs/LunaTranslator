@@ -1,0 +1,12 @@
+project: savantenvs/LunaTranslator
+target: glens_parse_response
+image: $MAYHEM_DOCKER_IMAGE
+duration: $MAYHEM_DURATION
+advanced_triage: false
+testsuite:
+  - https://$MAYHEM_DOMAIN/$MAYHEM_PROJECT/$MAYHEM_TARGET/testsuite.tar
+  - file://mayhem/glens_parse_response/testsuite
+cmds:
+  - cmd: /mayhem/mayhem/build-fuzz/glens_parse_response
+    libfuzzer: true
+    timeout: 5
